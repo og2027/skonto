@@ -9,4 +9,4 @@ Rechtsstand der Fragen: 01.01.2026. Selbst formulierte Übungsfragen, keine Prü
 
 Der Lernstand bleibt auf dem Gerät. Nur wer die App selbst mit einer eigenen privaten Ablage verbindet, gleicht ihn darüber ab.
 
-Schriften: Bebas Neue, DM Sans und DM Mono, siehe `schrift/LIZENZ.txt`. Bilder mit KI erzeugt.
+Schrift: IBM Plex Sans, siehe `schrift/LIZENZ.txt`. Bilder mit KI erzeugt.

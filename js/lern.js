@@ -3,7 +3,6 @@
 
 const ABSTAND = [0, 1, 3, 7, 16, 35];          // Tage bis zur nächsten Wiederholung je Stufe
 export const FEST = 3;                          // ab dieser Stufe gilt ein Fehler als erledigt
-export const ETAGEN = 12;
 
 export function tagNr(d = new Date()) { return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
 export function tagText(d = new Date()) {
@@ -32,13 +31,10 @@ export function verbuchen(wissen, id, ok, heute = tagNr()) {
 export function offenerFehler(w) { return !!w && w[3] > 0 && w[0] < FEST; }
 export function sitzt(w) { return !!w && w[4] === 1; }
 
-/* Etagen: die erste leuchtet nach ein, zwei Fragen, jede weitere braucht etwas mehr. Die oberste heißt: alles sitzt. */
-export function schwelle(etage, gesamt) { return etage >= ETAGEN ? gesamt : Math.min(gesamt, Math.max(etage, Math.round(gesamt * etage * (etage + 1) / (ETAGEN * (ETAGEN + 1))))); }
-export function etagen(sicher, gesamt) {
-  let e = 0;
-  while (e < ETAGEN && gesamt > 0 && sicher >= schwelle(e + 1, gesamt)) e++;
-  return { etage: e, bis: e < ETAGEN ? schwelle(e + 1, gesamt) - sicher : 0 };
-}
+/* Fenster der Stadt: Jede Frage, die sitzt, macht eines hell. Sitzen alle, leuchten auch die übrigen. */
+export function lichter(sicher, gesamt, fenster) { return sicher >= gesamt ? fenster : Math.min(sicher, fenster); }
+/* Die Häuser der Reihe nach, mit der Zahl ihrer Fenster und wie viele davon hell sind */
+export function haeuser(orte, hell) { let v = 0; return orte.map(([name, zahl]) => { const h = Math.max(0, Math.min(zahl, hell - v)); v += zahl; return { name, zahl, hell: h }; }); }
 
 /* ---------- Schwächen vom PC den Fragen zuordnen ---------- */
 const GESETZE = 'BGB|BBiG|HGB|AO|UStG|UStDV|EStG|EStDV|EStR|LStDV|LStR|KStG|GewStG|KSchG|JArbSchG|ArbZG|BUrlG|EntgFG|MuSchG|MiLoG|StBerG|StBVV|StGB|DSGVO|BDSG|FGO|GmbHG|AktG|SGB|InsO|UStAE|ZPO|GKG|BetrVG|PAngV|UWG|HRV|GoBD';

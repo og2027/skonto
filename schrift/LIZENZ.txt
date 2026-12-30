@@ -1,8 +1,6 @@
-Die drei Schriften stehen unter der SIL Open Font License, Version 1.1.
+Die Schrift steht unter der SIL Open Font License, Version 1.1.
 Lizenztext: https://openfontlicense.org (früher https://scripts.sil.org/OFL)
 
-bebas.woff2      Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
-dm.woff2         Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
-mono-400.woff2   Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+plex-400.woff2, plex-600.woff2   Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" (https://github.com/IBM/plex)
 
 Die Dateien sind unverändert und tragen diese Angaben auch in sich.
